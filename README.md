@@ -2,9 +2,11 @@
 
 A Tony Stark style makeover for **Claude Code** and **iTerm2** on macOS: a live JARVIS dashboard under your prompt, an arc-reactor color theme and a HUD terminal background.
 
-![Stark HUD dashboard](docs/preview.png)
+![Claude Code at work in iTerm2 with the Stark HUD dashboard](docs/screenshot-working.png)
 
 ## What you get
+
+![Anatomy of the J.A.R.V.I.S. dashboard](docs/hud-anatomy.png)
 
 **A live dashboard in Claude Code** (refreshes every second):
 
@@ -16,7 +18,9 @@ A Tony Stark style makeover for **Claude Code** and **iTerm2** on macOS: a live 
 | Telemetry | Estimated cost and cost per hour, session length, share of time spent thinking, lines added and removed, and a **prompt-cache countdown** (replying before it expires is faster and uses less of your limit) |
 | Footer | Git branch, ahead/behind and changed files, folder, pull request, and a **THREAT LEVEL**: `● NOMINAL`, `◆ ELEVATED` or a flashing `▲ CRITICAL` |
 
-It shrinks to two lines in narrow windows.
+It shrinks to two lines in narrow windows. As memory or usage runs high, the gauges and the threat level shift from cyan to gold to red:
+
+![Dashboard states: nominal, running hot and compact](docs/preview.png)
 
 **Also in Claude Code**
 - *Stark HUD* color theme: arc-reactor cyan, gold prompts, hot-rod red for shell commands
@@ -35,6 +39,14 @@ It shrinks to two lines in narrow windows.
 - `Ctrl+R` history search and `Ctrl+T` file search ([fzf](https://github.com/junegunn/fzf)), `z <folder>` to jump ([zoxide](https://github.com/ajeetdsouza/zoxide))
 - `ll` and `tree` with icons ([eza](https://github.com/eza-community/eza)), colorful `cat` ([bat](https://github.com/sharkdp/bat)), colorful Git diffs ([delta](https://github.com/dandavison/delta))
 - Shortcuts: `cc` = `claude`, `ccr` = `claude --resume`, `gs` = git status, `gl` = git log
+
+## In action
+
+Real screenshots of Claude Code in iTerm2 with Stark HUD installed:
+
+![Claude explaining the dashboard's forecast code](docs/screenshot-answer.png)
+
+![Claude giving a tour of this repo](docs/screenshot-tour.png)
 
 ## Install
 
