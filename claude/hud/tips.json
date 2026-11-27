@@ -1,0 +1,13 @@
+[
+  "MEMORY CORE is how full my working memory is. Past 80%, type /compact to clear space.",
+  "5H POWER is your 5-hour usage allowance. The ⟳ timer shows when it refills.",
+  "When 5H POWER says \"runs out in\", you're on pace to hit the limit before it refills.",
+  "CACHE ⧗ is a countdown. Replying before it hits 0:00 is faster and uses less of your limit.",
+  "THREAT LEVEL turns gold or red when memory or usage runs high.",
+  "Press Shift+Tab to switch between asking first, auto-accepting edits and plan mode.",
+  "Type /rewind to go back to an earlier point in the conversation.",
+  "Type /resume to reopen an earlier conversation.",
+  "Type /model to switch between Opus, Sonnet and Haiku.",
+  "Drag a screenshot into the window to show me exactly what you see.",
+  "Start a message with ! to run a terminal command yourself."
+]

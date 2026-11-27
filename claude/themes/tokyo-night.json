@@ -1,0 +1,26 @@
+{
+  "name": "Tokyo Night",
+  "base": "dark",
+  "overrides": {
+    "claude": "#7aa2f7",
+    "claudeShimmer": "#bb9af7",
+    "text": "#c0caf5",
+    "inactive": "#737aa2",
+    "subtle": "#565f89",
+    "suggestion": "#7dcfff",
+    "permission": "#bb9af7",
+    "permissionShimmer": "#d4bfff",
+    "planMode": "#73daca",
+    "autoAccept": "#bb9af7",
+    "bashBorder": "#f7768e",
+    "promptBorder": "#565f89",
+    "promptBorderShimmer": "#7aa2f7",
+    "success": "#9ece6a",
+    "error": "#f7768e",
+    "warning": "#e0af68",
+    "diffAdded": "#20362f",
+    "diffRemoved": "#3f2433",
+    "diffAddedWord": "#2f5a48",
+    "diffRemovedWord": "#6b2f45"
+  }
+}
