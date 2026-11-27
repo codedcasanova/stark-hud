@@ -117,13 +117,14 @@ function prune() {
 }
 function history() {
   const id = String(d.session_id || '').replace(/[^A-Za-z0-9_-]/g, '');
-  if (!id) return [[now, ctx, five, spend]];
+  if (!id) return [[now, ctx, five, spend, fiveReset]];
   const file = path.join(STATE_DIR, id + '.json');
   let pts = [];
   try { pts = JSON.parse(fs.readFileSync(file, 'utf8')); if (!Array.isArray(pts)) pts = []; } catch { pts = []; }
   const last = pts[pts.length - 1];
-  const pt = [now, Math.round(ctx * 10) / 10, five, spend];
-  if (!last || now - last[0] >= 20000 || Math.abs(last[1] - pt[1]) >= 1 || last[2] !== five) {
+  // Each point: [time, context %, 5-hour %, spend, 5-hour refill time]
+  const pt = [now, Math.round(ctx * 10) / 10, five, spend, fiveReset];
+  if (!last || now - last[0] >= 20000 || Math.abs(last[1] - pt[1]) >= 1 || last[2] !== five || last[4] !== fiveReset) {
     pts.push(pt);
     pts = pts.slice(-90);
     try {
@@ -138,7 +139,13 @@ function history() {
 }
 function forecast(pts) {
   if (five == null || fiveReset == null) return null;
-  const recent = pts.filter((x) => x[2] != null && now - x[0] <= 45 * 60000);
+  // Only use readings from the current 5-hour window (same refill time, give or take
+  // a minute), so the usage from before a refill doesn't distort the forecast.
+  let recent = pts.filter((x) => x[2] != null && now - x[0] <= 45 * 60000 && x[4] != null && Math.abs(x[4] - fiveReset) <= 60);
+  // A drop in usage also means the window refilled: keep only what came after it.
+  for (let i = recent.length - 1; i > 0; i--) {
+    if (recent[i][2] < recent[i - 1][2]) { recent = recent.slice(i); break; }
+  }
   if (recent.length < 2) return { kind: 'cal' };
   const a = recent[0];
   const b = recent[recent.length - 1];
@@ -185,15 +192,15 @@ function bar(pct, w) {
   const exact = (v / 100) * w;
   const full = Math.floor(exact);
   const rem = exact - full;
-  const eighths = ' ▏▎▍▌▋▊▉';
+  // Thin line pieces (not full blocks) so gauges on neighbouring lines never touch.
   let s = '';
   for (let i = 0; i < w; i++) {
     const col = ramp(w > 1 ? i / (w - 1) : 0);
-    if (i < full) s += fg(col) + '█';
-    else if (i === full && rem >= 0.125) s += fg(col) + eighths[Math.floor(rem * 8)];
-    else s += fg(C.steel) + '·';
+    if (i < full || (i === full && rem >= 0.75)) s += fg(col) + '━';
+    else if (i === full && rem >= 0.25) s += fg(col) + '╸';
+    else s += fg(C.steel) + '─';
   }
-  return p(C.dim, '▕') + s + RST + p(C.dim, '▏');
+  return p(C.dim, '[') + s + RST + p(C.dim, ']');
 }
 function spark(values, n) {
   const blocks = '▁▂▃▄▅▆▇█';
